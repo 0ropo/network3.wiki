@@ -179,60 +179,34 @@ end
 [configSL2.txt](https://github.com/0ropo/network3/files/15453749/configSL2.txt)
 
 ```
-Current configuration : 2426 bytes
+Current configuration : 1297 bytes
 !
-version 12.2(37)SE1
+version 12.2
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
-service password-encryption
+no service password-encryption
 !
-hostname CSW-11
-!
-!
+hostname SW-12
 !
 !
 !
 !
-ip routing
-!
-!
-!
-!
-username cisco secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
-!
-!
-!
-!
-!
-!
-!
-!
-!
-!
-ip ssh version 2
-ip domain-name formation.lab
 !
 !
 spanning-tree mode pvst
-!
-!
-!
-!
-!
-!
-interface Port-channel1
- switchport trunk encapsulation dot1q
- switchport mode trunk
-!
-interface Port-channel2
- no switchport
- ip address 172.30.0.253 255.255.255.252
+spanning-tree extend system-id
 !
 interface FastEthernet0/1
+ switchport access vlan 10
+ switchport mode access
 !
 interface FastEthernet0/2
+ switchport access vlan 20
+ switchport mode access
 !
 interface FastEthernet0/3
+ switchport access vlan 20
+ switchport mode access
 !
 interface FastEthernet0/4
 !
@@ -249,24 +223,12 @@ interface FastEthernet0/9
 interface FastEthernet0/10
 !
 interface FastEthernet0/11
- switchport trunk encapsulation dot1q
- switchport mode trunk
- channel-group 1 mode on
 !
 interface FastEthernet0/12
- switchport trunk encapsulation dot1q
- switchport mode trunk
- channel-group 1 mode on
 !
 interface FastEthernet0/13
- switchport trunk encapsulation dot1q
- switchport mode trunk
- channel-group 1 mode on
 !
 interface FastEthernet0/14
- switchport trunk encapsulation dot1q
- switchport mode trunk
- channel-group 1 mode on
 !
 interface FastEthernet0/15
 !
@@ -285,65 +247,28 @@ interface FastEthernet0/21
 interface FastEthernet0/22
 !
 interface FastEthernet0/23
- no switchport
- no ip address
- channel-group 2 mode on
- duplex auto
- speed auto
 !
 interface FastEthernet0/24
- no switchport
- no ip address
- channel-group 2 mode on
- duplex auto
- speed auto
 !
 interface GigabitEthernet0/1
- switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,10,20,30
  switchport mode trunk
 !
 interface GigabitEthernet0/2
- switchport trunk encapsulation dot1q
- switchport mode trunk
 !
 interface Vlan1
  no ip address
  shutdown
 !
-interface Vlan10
- mac-address 0007.ec77.1c01
- ip address 172.30.10.254 255.255.255.0
- ip helper-address 172.30.20.1
-!
-interface Vlan20
- mac-address 0007.ec77.1c02
- ip address 172.30.20.254 255.255.255.0
-!
-interface Vlan30
- mac-address 0007.ec77.1c03
- ip address 172.30.30.254 255.255.255.0
- ip helper-address 172.30.20.1
-!
-ip classless
-!
-ip flow-export version 9
-!
-!
-!
-!
-!
 !
 !
 !
 line con 0
- password 7 0822455D0A16
- login
-!
-line aux 0
 !
 line vty 0 4
- login local
- transport input ssh
+ login
+line vty 5 15
+ login
 !
 !
 !
